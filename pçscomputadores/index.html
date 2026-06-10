@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPeças - Pesquisa de Componentes para PC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <h1>TechPeças</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Início</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Seção de Busca e Filtros -->
+            <section id="home" class="search-section">
+                <h2>Encontre as melhores peças para seu computador</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Pesquisar por nome, marca ou modelo...">
+                        <button onclick="searchParts()"><i class="fas fa-search"></i> Buscar</button>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="categoryFilter">Categoria:</label>
+                            <select id="categoryFilter" onchange="filterParts()">
+                                <option value="todas">Todas as Categorias</option>
+                                <option value="processador">Processador</option>
+                                <option value="placa-mae">Placa-mãe</option>
+                                <option value="memoria-ram">Memória RAM</option>
+                                <option value="placa-video">Placa de Vídeo</option>
+                                <option value="armazenamento">Armazenamento</option>
+                                <option value="fonte">Fonte</option>
+                                <option value="gabinete">Gabinete</option>
+                                <option value="cooler">Cooler</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="priceFilter">Preço:</label>
+                            <select id="priceFilter" onchange="filterParts()">
+                                <option value="todos">Todos os Preços</option>
+                                <option value="0-500">Até R$ 500</option>
+                                <option value="500-1000">R$ 500 - R$ 1.000</option>
+                                <option value="1000-2000">R$ 1.000 - R$ 2.000</option>
+                                <option value="2000-3000">R$ 2.000 - R$ 3.000</option>
+                                <option value="3000+">Acima de R$ 3.000</option>
+                            </select>
+                        </div>
+                        
+                        <button class="clear-filters" onclick="clearFilters()">Limpar Filtros</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção de Resultados -->
+            <section id="catalogo" class="results-section">
+                <div class="results-header">
+                    <h3>Resultados da Pesquisa</h3>
+                    <span id="resultsCount" class="results-count">0 peças encontradas</span>
+                </div>
+                
+                <div id="partsContainer" class="parts-grid">
+                    <!-- As peças serão carregadas aqui via JavaScript -->
+                </div>
+                
+                <div id="noResults" class="no-results" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <p>Nenhuma peça encontrada com os critérios selecionados.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechPeças</h4>
+                    <p>Sua melhor fonte de componentes para computadores.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#catalogo">Catálogo</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-envelope"></i> contato@techpecas.com.br</p>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechPeças - Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
